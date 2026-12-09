@@ -1,133 +1,142 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Power The Planet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power The Planet - Net Zero 2050</title>
 
 <style>
+
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#0f172a;
-color:white;
-text-align:center;
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#0f172a,#1e293b);
+    color:white;
+    text-align:center;
 }
 
 h1{
-margin:20px;
+    margin-top:20px;
 }
 
-#stats{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:15px;
-margin-bottom:15px;
+#topBar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:20px;
 }
 
-.card{
-background:#1e293b;
-padding:10px;
-border-radius:12px;
-width:140px;
+.stat{
+    background:#1e293b;
+    border:2px solid #334155;
+    border-radius:15px;
+    padding:10px;
+    width:140px;
 }
 
 #map{
-width:900px;
-max-width:95%;
-height:500px;
-margin:auto;
-background:linear-gradient(#4ade80,#22c55e);
-border-radius:20px;
-position:relative;
-overflow:hidden;
-border:4px solid white;
+    width:90%;
+    max-width:900px;
+    height:500px;
+    margin:auto;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    border:4px solid white;
+    background:#4ade80;
 }
 
 .region{
-position:absolute;
-border:3px solid white;
-cursor:pointer;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
+    position:absolute;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    border:3px solid white;
+    font-weight:bold;
 }
 
 #desert{
-left:30px;
-top:30px;
-width:250px;
-height:180px;
-background:#f4d03f;
-color:black;
+    left:20px;
+    top:20px;
+    width:250px;
+    height:180px;
+    background:#facc15;
+    color:black;
 }
 
 #coast{
-right:30px;
-top:30px;
-width:250px;
-height:180px;
-background:#38bdf8;
+    right:20px;
+    top:20px;
+    width:250px;
+    height:180px;
+    background:#38bdf8;
 }
 
-#mountain{
-left:30px;
-bottom:30px;
-width:250px;
-height:180px;
-background:#94a3b8;
+#mountains{
+    left:20px;
+    bottom:20px;
+    width:250px;
+    height:180px;
+    background:#94a3b8;
 }
 
 #city{
-right:30px;
-bottom:30px;
-width:250px;
-height:180px;
-background:#334155;
-}
-
-.building{
-font-size:28px;
-position:absolute;
-animation:pop .3s;
-}
-
-@keyframes pop{
-from{transform:scale(0);}
-to{transform:scale(1);}
-}
-
-button{
-padding:10px;
-margin:5px;
-font-size:16px;
-border:none;
-border-radius:10px;
-cursor:pointer;
+    right:20px;
+    bottom:20px;
+    width:250px;
+    height:180px;
+    background:#334155;
 }
 
 .controls{
-margin:20px;
+    margin:20px;
+}
+
+button{
+    padding:12px;
+    margin:5px;
+    cursor:pointer;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
 }
 
 #event{
-margin:15px;
-font-size:20px;
-font-weight:bold;
-color:#facc15;
+    font-size:18px;
+    margin:15px;
+    color:#facc15;
+}
+
+.building{
+    position:absolute;
+    font-size:30px;
 }
 
 #log{
-max-width:900px;
-margin:auto;
-padding:10px;
-background:#1e293b;
-border-radius:12px;
-height:120px;
-overflow:auto;
-text-align:left;
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    text-align:left;
+    background:#1e293b;
+    padding:15px;
+    border-radius:15px;
+    height:120px;
+    overflow-y:auto;
 }
+
+#sources{
+    display:none;
+    max-width:900px;
+    margin:20px auto;
+    text-align:left;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:15px;
+}
+
 </style>
 </head>
 
@@ -135,39 +144,75 @@ text-align:left;
 
 <h1>🌎 Power The Planet: Net Zero 2050</h1>
 
-<div id="stats">
-<div class="card">📅 Year<br><span id="year">2025</span></div>
-<div class="card">⚡ Energy<br><span id="energy">50</span></div>
-<div class="card">🌍 Climate<br><span id="climate">100</span></div>
-<div class="card">☁️ Emissions<br><span id="emissions">100</span></div>
-<div class="card">💰 Budget<br>$<span id="budget">100</span>B</div>
-<div class="card">😊 Approval<br><span id="approval">70</span>%</div>
+<div id="topBar">
+
+<div class="stat">📅<br><span id="year">2025</span></div>
+
+<div class="stat">⚡ Energy<br><span id="energy">50</span></div>
+
+<div class="stat">🌍 Climate<br><span id="climate">100</span></div>
+
+<div class="stat">☁️ Emissions<br><span id="emissions">100</span></div>
+
+<div class="stat">💰 Budget<br>$<span id="budget">100</span>B</div>
+
+<div class="stat">😊 Approval<br><span id="approval">70</span>%</div>
+
 </div>
 
 <div class="controls">
+
 <button onclick="mode='solar'">☀️ Solar</button>
 <button onclick="mode='wind'">💨 Wind</button>
 <button onclick="mode='hydro'">🌊 Hydro</button>
 <button onclick="mode='coal'">🏭 Coal</button>
+
 </div>
 
-<div id="event">Choose a building, then click a region.</div>
+<div id="event">
+Select a power source, then click a region.
+</div>
 
 <div id="map">
 
-<div id="desert" class="region">🏜️ Desert</div>
+<div class="region" id="desert">🏜️ Desert</div>
 
-<div id="coast" class="region">🌊 Coast</div>
+<div class="region" id="coast">🌊 Coast</div>
 
-<div id="mountain" class="region">⛰️ Mountains</div>
+<div class="region" id="mountains">⛰️ Mountains</div>
 
-<div id="city" class="region">🏙️ City</div>
+<div class="region" id="city">🏙️ City</div>
 
 </div>
 
-<br>
+<div id="log">
+Game Log
+</div>
 
-<div id="log"></div>
+<button onclick="toggleSources()">
+📚 Sources
+</button>
+
+<div id="sources">
+
+<h2>Sources</h2>
+
+<p><b>IPCC</b><br>
+https://www.ipcc.ch</p>
+
+<p><b>International Energy Agency</b><br>
+https://www.iea.org</p>
+
+<p><b>U.S. Department of Energy</b><br>
+https://www.energy.gov</p>
+
+<p><b>National Renewable Energy Laboratory</b><br>
+https://www.nrel.gov</p>
+
+<p><b>UN Climate Change</b><br>
+https://unfccc.int</p>
+
+</div>
 
 <script>
 
@@ -180,12 +225,6 @@ let emissions=100;
 let budget=100;
 let approval=70;
 
-const log=document.getElementById('log');
-
-function write(text){
-log.innerHTML=text+"<br>"+log.innerHTML;
-}
-
 function update(){
 
 document.getElementById("year").innerText=year;
@@ -195,225 +234,134 @@ document.getElementById("emissions").innerText=emissions;
 document.getElementById("budget").innerText=budget;
 document.getElementById("approval").innerText=approval;
 
-if(approval<=0){
-alert("😡 Public Revolt! Game Over.");
-location.reload();
-}
-
-if(climate<=0){
-alert("🔥 Climate Collapse! Game Over.");
-location.reload();
-}
-
 if(year>=2050){
 
-let result="";
+let ending="";
 
 if(emissions<30){
-result="🏆 GREEN FUTURE";
+ending="🏆 GREEN FUTURE";
 }
 else if(emissions<70){
-result="⚖️ BALANCED TRANSITION";
+ending="⚖️ BALANCED TRANSITION";
 }
 else{
-result="🔥 CLIMATE CRISIS";
+ending="🔥 CLIMATE CRISIS";
 }
 
-alert(result+
-"\n\nRenewables reduced fossil fuel dependence, but achieving net zero depends on technology, storage, infrastructure, and policy.");
+alert(
+ending +
+"\n\nTo what extent can renewables replace fossil fuels?\n\nRenewables can greatly reduce emissions, but storage, reliability, infrastructure, and policy challenges remain."
+);
 
 location.reload();
-
-}
 }
 
-function randomEvent(){
+}
 
-let r=Math.floor(Math.random()*5);
+function addLog(text){
+
+document.getElementById("log").innerHTML =
+text + "<br>" +
+document.getElementById("log").innerHTML;
+
+}
+
+function eventRoll(){
+
+let r=Math.floor(Math.random()*4);
 
 if(r===0){
-budget+=15;
-write("💰 Government renewable subsidy +15B");
+budget+=10;
+addLog("💰 Renewable subsidy awarded");
 }
 
 if(r===1){
-energy-=10;
-write("🌪️ Hurricane damages infrastructure");
+energy-=5;
+addLog("🌪️ Hurricane damaged infrastructure");
 }
 
 if(r===2){
-climate-=5;
-write("🌡️ Heatwave impacts climate");
+approval+=5;
+addLog("😊 Public support increased");
 }
 
 if(r===3){
-approval+=5;
-write("😊 Public supports clean energy");
-}
-
-if(r===4){
-energy+=10;
-write("🔋 Battery breakthrough boosts efficiency");
+climate-=3;
+addLog("🌡️ Heat wave occurred");
 }
 
 }
 
-function place(region,emoji){
+document.querySelectorAll(".region").forEach(region=>{
 
-let b=document.createElement("div");
+region.addEventListener("click",()=>{
 
-b.className="building";
-b.innerHTML=emoji;
-
-b.style.left=
-Math.random()*180+30+"px";
-
-b.style.top=
-Math.random()*120+40+"px";
-
-region.appendChild(b);
-}
-
-document.querySelectorAll(".region")
-.forEach(region=>{
-
-region.onclick=function(){
+let icon="";
 
 if(mode==="solar"){
-
-place(region,"☀️");
-
 energy+=8;
-emissions-=7;
+emissions-=8;
 budget-=5;
-approval+=2;
-
+icon="☀️";
 }
 
 if(mode==="wind"){
-
-place(region,"💨");
-
 energy+=7;
 emissions-=6;
 budget-=5;
-approval+=2;
-
+icon="💨";
 }
 
 if(mode==="hydro"){
-
-place(region,"🌊");
-
 energy+=10;
 emissions-=4;
 budget-=8;
-approval+=1;
-
+icon="🌊";
 }
 
 if(mode==="coal"){
-
-place(region,"🏭");
-
 energy+=15;
 emissions+=10;
 climate-=8;
 approval-=5;
 budget-=2;
-
+icon="🏭";
 }
+
+let build=document.createElement("div");
+
+build.className="building";
+build.innerText=icon;
+build.style.left=Math.random()*180+30+"px";
+build.style.top=Math.random()*100+30+"px";
+
+region.appendChild(build);
 
 year++;
 
-randomEvent();
-
+eventRoll();
 update();
-
-};
 
 });
 
-update();
-
-</script>
-<hr style="margin-top:40px;">
-
-<button onclick="toggleSources()"
-style="
-padding:12px;
-font-size:16px;
-border:none;
-border-radius:10px;
-cursor:pointer;
-background:#2563eb;
-color:white;
-margin-bottom:20px;
-">
-📚 View Sources
-</button>
-
-<div id="sources"
-style="
-display:none;
-max-width:900px;
-margin:auto;
-background:white;
-color:black;
-padding:20px;
-border-radius:15px;
-text-align:left;
-">
-
-<h2>📚 Sources</h2>
-
-<p>
-<strong>Intergovernmental Panel on Climate Change (IPCC)</strong><br>
-https://www.ipcc.ch
-</p>
-
-<p>
-<strong>International Energy Agency (IEA)</strong><br>
-https://www.iea.org
-</p>
-
-<p>
-<strong>U.S. Department of Energy (DOE)</strong><br>
-https://www.energy.gov
-</p>
-
-<p>
-<strong>National Renewable Energy Laboratory (NREL)</strong><br>
-https://www.nrel.gov
-</p>
-
-<p>
-<strong>United Nations Climate Change (UNFCCC)</strong><br>
-https://unfccc.int
-</p>
-
-<p>
-These organizations provide research and data on renewable energy, greenhouse gas emissions, climate impacts, energy transitions, and strategies for achieving net-zero emissions.
-</p>
-
-</div>
-
-<script>
+});
 
 function toggleSources(){
 
-let sources =
-document.getElementById("sources");
+let s=document.getElementById("sources");
 
-if(sources.style.display==="none"){
-sources.style.display="block";
+if(s.style.display==="block"){
+s.style.display="none";
 }
 else{
-sources.style.display="none";
+s.style.display="block";
 }
 
 }
+
+update();
 
 </script>
+
 </body>
 </html>
