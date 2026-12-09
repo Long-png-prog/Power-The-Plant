@@ -337,6 +337,83 @@ update();
 update();
 
 </script>
+<hr style="margin-top:40px;">
 
+<button onclick="toggleSources()"
+style="
+padding:12px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#2563eb;
+color:white;
+margin-bottom:20px;
+">
+📚 View Sources
+</button>
+
+<div id="sources"
+style="
+display:none;
+max-width:900px;
+margin:auto;
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+text-align:left;
+">
+
+<h2>📚 Sources</h2>
+
+<p>
+<strong>Intergovernmental Panel on Climate Change (IPCC)</strong><br>
+https://www.ipcc.ch
+</p>
+
+<p>
+<strong>International Energy Agency (IEA)</strong><br>
+https://www.iea.org
+</p>
+
+<p>
+<strong>U.S. Department of Energy (DOE)</strong><br>
+https://www.energy.gov
+</p>
+
+<p>
+<strong>National Renewable Energy Laboratory (NREL)</strong><br>
+https://www.nrel.gov
+</p>
+
+<p>
+<strong>United Nations Climate Change (UNFCCC)</strong><br>
+https://unfccc.int
+</p>
+
+<p>
+These organizations provide research and data on renewable energy, greenhouse gas emissions, climate impacts, energy transitions, and strategies for achieving net-zero emissions.
+</p>
+
+</div>
+
+<script>
+
+function toggleSources(){
+
+let sources =
+document.getElementById("sources");
+
+if(sources.style.display==="none"){
+sources.style.display="block";
+}
+else{
+sources.style.display="none";
+}
+
+}
+
+</script>
 </body>
 </html>
